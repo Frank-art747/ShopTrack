@@ -21,7 +21,6 @@ function toNumber (value) {
     var a = typeof(value) === 'string' ? value.replace(',', "") : value
     return Number(a) ? Number(a) : 0
 }
-console.log(toNumber('15000'));
 
 
 //Function that return true for "", null, undefined, 0, NaN and an empty array, and false for everything else.
@@ -29,7 +28,6 @@ function isEmpty(value) {
     if (Array.isArray(value) && value.length === 0) return true
     return !value ? true : false
 }
-console.log(isEmpty(0));
 
 
 //function that logs comparisons with comment explaining each result
@@ -47,7 +45,6 @@ function explainComparisons () {
     console.log([] == []);           // false because array are objects and objects are compared by their memory reference
     console.log([] + []);            // "" because + only works on numbers or strings so javascript is going to use .toString() turning both arrays into "" and then concatenates "" + "" into ""
 }
-explainComparisons()
 
 
 //Function that shows the difference between calling a function declaration before it is defined and calling a function expression before it is defined
@@ -67,4 +64,3 @@ function hoistingDemo () {
         console.log("Good bye");   
     }
 }
-hoistingDemo()
