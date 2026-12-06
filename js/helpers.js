@@ -101,11 +101,116 @@ function askUntilValid() {
 //Function to log an n * n table
 function multiplicationTable(n) {
     for (let i = 1; i <= n; i++) {
-        let row = ''
+        let row = '';
         for (let j = 1; j <= n; j++) {
-            row += `${i} * ${j} = ${i * j}\t`
+            row += `${i} * ${j} = ${i * j}\t`;
         }
         console.log(row);
         
     }
 }
+
+//Function that build the thousands separator
+function formatPrice(amount) {
+    let count = 0;
+    const arr = []
+    const value = String(amount);
+    for (let i = value.length -1; i >= 0; i--) {
+        if(count === 3) {
+            arr.push(',')
+            count = 0;
+        }
+        arr.push(value[i])
+        count++
+    }
+    return "RWF " + arr.reverse().join("") 
+}
+
+//Function that reformat date
+function  formatDate(dateString) {
+    const arr = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
+    const dateArr = dateString.split("-").reverse()
+    return `${dateArr[0]} ${arr[dateArr[1] - 1]} ${dateArr[2]}`
+}
+
+//function that change text: "27 inch Monitor" becomes "27-inch-monitor"
+function slugify(text) {
+    return text.toLowerCase().trim().split(" ").join("-")
+}
+
+//Function that takes any number of arguments and return their sum
+function sumAll() {
+    return [...arguments].reduce((sum, num) => sum + num, 0)
+
+}
+
+//Higher-order function that calls fn the given number of times
+function repeat(fn, times) {
+    for (let i = 0; i < times; i++) {
+        fn(i);
+    }
+}
+
+//Function that returns a new array where every element has been passed through fn
+function applyToEach(list, fn) {
+    const newArray = []
+    for( let i = 0; i < list.length; i++) {
+        newArray.push(fn(list[i]))
+    }
+    return newArray
+}
+
+//Closure
+function createIdGenerator(prefix) {
+    let count = 0
+    return function () {
+        count++;
+        return `${prefix}${count}`
+    }
+    //Closure: the inner function retains a live reference to count, preventing it from being garbage collected after createIdGenerator finishes
+}
+
+//Function that return an object with increment(), decrement() and getValue() methods that share one private variable.
+function makeCounter () {
+    let value = 0
+    return {
+        increment () {
+            return ++value;
+        },
+        decrement () {
+            return --value;
+        },
+        getValue () {
+            return value;
+        }
+    }
+}
+
+//Function that returns a new function that only runs fn the first time it is called. Later calls return the first result
+function once (fn) {
+    let called = false
+    let result;
+
+    return function () {
+        if(!called) {
+            called = true;
+            result = fn();
+        }
+        return result;
+    }
+}
+
+
+var city = 'Kigali';
+function scopeDemo () {
+    var city = 'Bujumbura';
+    console.log(city); //logs Bujumbura
+
+    country = 'Rwanda'; // forget var when creating/assigning a new variable inside a function
+    console.log(country); //logs Rwanda (JS automatically creates this in the global scope)
+    
+}
+scopeDemo ();
+console.log(city); //logs Kigali (global city was never changed by local var city)
+console.log(country); //logs Rwanda (forgetting var leaked country into the global scope)
+
