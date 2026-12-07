@@ -1,5 +1,5 @@
 //Function return the discount based on the tier
-function getDiscountRate (tier) {
+export function getDiscountRate (tier) {
     switch (tier) {
         case 'gold':
             return 0.05;
@@ -210,7 +210,6 @@ function scopeDemo () {
     console.log(country); //logs Rwanda (JS automatically creates this in the global scope)
     
 }
-scopeDemo ();
 console.log(city); //logs Kigali (global city was never changed by local var city)
-console.log(country); //logs Rwanda (forgetting var leaked country into the global scope)
+//console.log(country); //logs Rwanda (forgetting var leaked country into the global scope)
 
